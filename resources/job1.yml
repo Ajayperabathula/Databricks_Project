@@ -1,0 +1,9 @@
+resources:
+  jobs:
+    job1:
+      name: Job1
+      tasks: []
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/ajayparabatula@gmail.com

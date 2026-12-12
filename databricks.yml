@@ -1,0 +1,31 @@
+bundle:
+  name: databricks-project
+
+
+
+resources:
+  jobs:
+    databricks_project_job:
+      name: databricks-project-job
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: run_project
+          environment_key: default
+          spark_python_task:
+            python_file: ./src/databricks_project/task1.py
+        - task_key: notebook_task
+          environment_key: default
+          notebook_task:
+            notebook_path: ./src/databricks_project/notebook.py
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "2"
+
+targets:
+  dev:
+    mode: development
+    default: false
+  chanikya:
+    mode: development
+    default: true
